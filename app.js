@@ -325,46 +325,145 @@
     });
   }
 
-  // ==================== 4. REGLAS PERSONALES Y BORRADOR DE FORO ====================
-  const checkRulesBtn = document.getElementById("checkRulesBtn");
-  const ruleDraft = document.getElementById("ruleDraft");
-  const rulesFeedback = document.getElementById("rulesFeedback");
+  // ==================== 4. RETO INDIVIDUAL Y CERTIFICADO ====================
+  const finalQuestions = [
+    { prompt: "¿Qué función cumplen los tres patrones grandes ubicados en las esquinas?", options: ["Guardan el mensaje escrito, una letra por cuadro.", "Ayudan a localizar la cuadrícula y reconocer su orientación.", "Conectan el teléfono a internet."], correct: 1, why: "Los patrones de posición permiten localizar y orientar la matriz QR." },
+    { prompt: "¿Qué debe rodear la cuadrícula para que el lector distinga sus límites?", options: ["Una zona de silencio despejada de al menos cuatro módulos.", "Una línea de texto con la dirección web.", "Un borde rojo de alto contraste."], correct: 0, why: "La zona de silencio separa el código de los elementos del fondo." },
+    { prompt: "¿Para qué sirven los patrones alternados de temporización?", options: ["Indican al lector el tamaño y la posición de los módulos.", "Cifran el enlace para que nadie lo copie.", "Aumentan la velocidad de internet del teléfono."], correct: 0, why: "Ayudan a calcular el espaciado de filas y columnas de la cuadrícula." },
+    { prompt: "¿Cómo se representa el texto dentro de la matriz QR?", options: ["Cada cuadrito equivale exactamente a una letra.", "El mensaje se codifica como datos distribuidos en módulos de la matriz.", "El teléfono descarga las letras desde el fabricante del teléfono."], correct: 1, why: "Los módulos representan datos codificados; no hay una letra por cuadrito." },
+    { prompt: "¿Hace falta internet para que la cámara lea la cuadrícula de un QR?", options: ["Sí, toda lectura ocurre en el servidor del sitio web.", "No. El teléfono puede decodificar primero la imagen; internet puede hacer falta después para abrir un destino en línea.", "Sí, excepto cuando el QR está impreso en papel."], correct: 1, why: "La lectura de la matriz ocurre en el teléfono; abrir un enlace requiere conexión." },
+    { prompt: "¿Qué aporta la corrección de errores?", options: ["Añade datos redundantes para recuperar parte de la información dañada.", "Garantiza que cualquier QR siga funcionando aunque se cubra una esquina.", "Comprueba que el destino web sea seguro."], correct: 0, why: "La redundancia ayuda a reconstruir datos, pero no garantiza que todo daño sea recuperable." },
+    { prompt: "Un QR de nivel Q tiene una mancha moderada en el centro y sus tres patrones de posición están intactos. ¿Qué es razonable concluir?", options: ["Puede ser legible si el daño queda dentro de la capacidad de corrección; conviene probarlo.", "El nivel Q convierte automáticamente el enlace en uno confiable.", "No se puede leer ningún QR que tenga una mancha."], correct: 0, why: "La recuperación depende del nivel y de dónde y cuánto daño haya; los porcentajes son aproximados." },
+    { prompt: "Al escanear un cartel, la vista previa muestra un dominio acortado que no coincide con la organización anunciada. ¿Qué haces?", options: ["Abres el enlace para averiguar si es legítimo.", "Ingresas datos para comprobar quién administra la página.", "No lo abres; buscas el sitio oficial por separado y reportas la calcomanía si corresponde."], correct: 2, why: "Verifica el dominio por una vía independiente y no ingreses datos en destinos dudosos." },
+    { prompt: "¿Cuál señal física amerita detenerse antes de usar un QR?", options: ["El código tiene contraste claro entre módulos y fondo.", "Una calcomanía parece cubrir o reemplazar el código impreso originalmente.", "La dirección del destino coincide con el sitio oficial esperado."], correct: 1, why: "Una calcomanía superpuesta puede sustituir el destino original por uno malicioso." },
+    { prompt: "Antes de abrir un QR que lleva a un formulario de pago, ¿cuál es la decisión más segura?", options: ["Revisar la vista previa del dominio y confirmar que corresponde al servicio esperado.", "Confiar en el código porque está dentro de un establecimiento conocido.", "Escanearlo varias veces hasta que desaparezca la advertencia del teléfono."], correct: 0, why: "La vista previa y la verificación del dominio ayudan a detectar destinos inesperados." }
+  ];
+  const quizContainer = document.getElementById("finalQuizContainer");
+  const finishQuizBtn = document.getElementById("finishQuizBtn");
+  const quizResult = document.getElementById("quizResult");
+  const studentName = document.getElementById("studentName");
+  const certificatePanel = document.getElementById("certificatePanel");
+  const quizState = finalQuestions.map(() => ({ attempts: 0, done: false, points: 0 }));
 
-  if (checkRulesBtn && ruleDraft && rulesFeedback) {
-    checkRulesBtn.addEventListener("click", () => {
-      const txt = ruleDraft.value.trim().toLowerCase();
-      if (txt.length < 25) {
-        rulesFeedback.className = "feedback bad";
-        rulesFeedback.textContent = "Escribe dos reglas completas (al menos una frase para legibilidad y otra para seguridad).";
-        return;
-      }
-      const hasLegibility = /(borde|silencio|contraste|esquina|patr|dañ|legib|clar|módulo|modulo|blanco)/.test(txt);
-      const hasSecurity = /(enlace|dominio|url|vista previa|segur|calcoman|acort|quish|direcci|abrir)/.test(txt);
+  function updateFinishQuizButton() {
+    if (finishQuizBtn) finishQuizBtn.disabled = !studentName.value.trim() || quizState.some((item) => !item.done);
+  }
 
-      if (hasLegibility && hasSecurity) {
-        rulesFeedback.className = "feedback ok";
-        rulesFeedback.textContent = "Excelente: tus reglas cubren tanto la legibilidad física del QR como la verificación de seguridad del destino.";
-      } else if (!hasLegibility) {
-        rulesFeedback.className = "feedback bad";
-        rulesFeedback.textContent = "Te falta mencionar un criterio físico de legibilidad (por ejemplo, zona de silencio, contraste o patrones de posición).";
+  if (quizContainer) {
+    finalQuestions.forEach((question, index) => {
+      const card = document.createElement("div");
+      card.className = "quiz-question case-card";
+      const heading = document.createElement("h4");
+      heading.textContent = "Pregunta " + (index + 1) + " · 10 puntos";
+      const prompt = document.createElement("p");
+      prompt.textContent = question.prompt;
+      const group = document.createElement("div");
+      group.className = "case-options";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "Opciones de la pregunta " + (index + 1));
+      const feedback = document.createElement("div");
+      feedback.className = "feedback";
+      feedback.setAttribute("aria-live", "polite");
+      question.options.forEach((option, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "opt-btn";
+        button.textContent = option;
+        button.addEventListener("click", () => {
+          const item = quizState[index];
+          if (item.done) return;
+          item.attempts += 1;
+          group.querySelectorAll(".opt-btn").forEach((node) => node.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          if (optionIndex === question.correct) {
+            item.done = true;
+            item.points = item.attempts === 1 ? 10 : 5;
+            feedback.className = "feedback ok";
+            feedback.textContent = "Correcto. " + question.why + " Puntaje: " + item.points + "/10.";
+            group.querySelectorAll(".opt-btn").forEach((node) => node.disabled = true);
+          } else if (item.attempts < 2) {
+            button.disabled = true;
+            button.setAttribute("aria-pressed", "false");
+            feedback.className = "feedback bad";
+            feedback.textContent = "Esa opción no es correcta. Revisa el contenido y prueba una vez más.";
+          } else {
+            item.done = true;
+            feedback.className = "feedback bad";
+            feedback.textContent = "No sumas puntos en esta pregunta. " + question.why;
+            group.querySelectorAll(".opt-btn").forEach((node) => node.disabled = true);
+          }
+          markStepVisited("evaluacion");
+          updateFinishQuizButton();
+        });
+        group.appendChild(button);
+      });
+      card.append(heading, prompt, group, feedback);
+      quizContainer.appendChild(card);
+    });
+  }
+
+  const camilaCase = document.getElementById("camilaCase");
+  if (camilaCase) {
+    const answers = [
+      { text: "Abrir el enlace para comprobar si el premio es real.", ok: false },
+      { text: "Ingresar su contraseña para ver la página completa.", ok: false },
+      { text: "No abrirlo; buscar el sitio oficial por separado y avisar de la calcomanía.", ok: true }
+    ];
+    const group = document.createElement("div");
+    group.className = "case-options";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Elige qué debe hacer Camila");
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    answers.forEach((answer) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "opt-btn";
+      button.textContent = answer.text;
+      button.addEventListener("click", () => {
+        group.querySelectorAll(".opt-btn").forEach((node) => node.disabled = true);
+        button.setAttribute("aria-pressed", "true");
+        feedback.className = "feedback " + (answer.ok ? "ok" : "bad");
+        feedback.textContent = answer.ok ? "Correcto. Confirma el destino por una vía oficial y evita ingresar datos en un enlace inesperado." : "No es seguro. No abras un destino dudoso ni ingreses credenciales; busca el sitio oficial por separado.";
+        markStepVisited("interaccion");
+      });
+      group.appendChild(button);
+    });
+    camilaCase.append(group, feedback);
+  }
+
+  if (studentName) studentName.addEventListener("input", updateFinishQuizButton);
+  if (finishQuizBtn) {
+    finishQuizBtn.addEventListener("click", () => {
+      const score = quizState.reduce((sum, item) => sum + item.points, 0);
+      const name = studentName.value.trim().replace(/\s+/g, " ");
+      quizResult.className = "feedback " + (score >= 80 ? "ok" : "bad");
+      quizResult.textContent = "Puntuación: " + score + "/100. " + (score >= 80 ? "Alcanzaste el 80 % requerido; ya puedes guardar tu certificado." : "Necesitas 80 puntos para obtener el certificado. Repasa el contenido y reinicia el quiz.");
+      if (score >= 80) {
+        const now = new Date();
+        const date = new Intl.DateTimeFormat("es-PR", { day: "numeric", month: "long", year: "numeric" }).format(now);
+        const dateCode = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+        document.getElementById("certificateName").textContent = name;
+        document.getElementById("certificateScore").textContent = "Puntuación obtenida: " + score + " de 100 puntos";
+        document.getElementById("certificateDate").textContent = "Fecha de finalización: " + date;
+        document.getElementById("certificateId").textContent = "Folio: EDPE14-" + dateCode + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+        certificatePanel.hidden = false;
+        finishQuizBtn.disabled = true;
       } else {
-        rulesFeedback.className = "feedback bad";
-        rulesFeedback.textContent = "Te falta mencionar un criterio de seguridad (por ejemplo, revisar el dominio en la vista previa antes de abrir el enlace).";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn";
+        retry.textContent = "Reiniciar quiz";
+        retry.addEventListener("click", () => window.location.reload());
+        quizResult.appendChild(retry);
+        finishQuizBtn.disabled = true;
       }
+      markStepVisited("evaluacion");
     });
   }
-
-  const forumDraft = document.getElementById("forumDraft");
-  const wordCountOut = document.getElementById("wordCountOut");
-  if (forumDraft && wordCountOut) {
-    forumDraft.addEventListener("input", () => {
-      const words = forumDraft.value.trim().split(/\s+/).filter(Boolean).length;
-      let status = "meta: 120 a 180 palabras";
-      if (words >= 120 && words <= 180) status = "en el rango ideal (120–180 palabras)";
-      else if (words > 180) status = "te pasaste de 180 palabras; conviene resumir";
-      wordCountOut.textContent = `Palabras escritas: ${words} (${status}).`;
-    });
-  }
+  const printCertificateBtn = document.getElementById("printCertificateBtn");
+  if (printCertificateBtn) printCertificateBtn.addEventListener("click", () => window.print());
 
   // ==================== 5. NAVEGACIÓN Y PROGRESO ====================
   const visitedSections = new Set(["introduccion"]);

@@ -653,3 +653,81 @@ details.transcript summary {
     grid-template-columns: 1fr;
   }
 }
+/* Self-paced multiple-choice assessment and printable completion certificate */
+.quiz-panel {
+  margin-top: 18px;
+  padding: 18px;
+  background: #F5F7FA;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.quiz-question {
+  margin: 14px 0;
+}
+.quiz-question h4 {
+  color: var(--navy);
+}
+.quiz-question .opt-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.certificate-panel {
+  margin-top: 22px;
+}
+.certificate-print {
+  max-width: 820px;
+  margin: 18px auto;
+  padding: 44px 36px;
+  text-align: center;
+  color: #162B4D;
+  background: #FFFFFF;
+  border: 8px double #162B4D;
+  outline: 1px solid #8E3600;
+  outline-offset: -16px;
+}
+.certificate-print h3 {
+  margin: 12px 0 24px;
+  font-size: 30px;
+  color: #162B4D;
+}
+.certificate-kicker {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #8E3600;
+}
+.certificate-name {
+  margin: 12px 0;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  border-bottom: 1px solid #B6C2D4;
+  padding: 8px 4px;
+}
+.certificate-title {
+  margin: 14px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.certificate-id {
+  color: #4B5563;
+  font-size: 12px;
+}
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  #certificate, #certificate * { visibility: visible !important; }
+  #certificate {
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 36mm 24mm;
+    border: 8px double #162B4D;
+    outline: 1px solid #8E3600;
+    outline-offset: -16px;
+    box-sizing: border-box;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
