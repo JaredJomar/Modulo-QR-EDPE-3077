@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo: ¿Cómo funciona un código QR? · EDPE 3077</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#introduccion">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="brand-eyebrow">Módulo asincrónico · Tecnología en la vida diaria</div>
+          <div class="brand-title">¿Cómo funciona un código QR? — Anatomía, codificación y seguridad básica</div>
+        </div>
+        <div class="progress-pill" id="progressPill" aria-live="polite">0 de 5 pasos completados</div>
+      </div>
+      <nav class="module-nav" aria-label="Navegación del módulo">
+        <a href="#introduccion" aria-current="true">1. Introducción</a>
+        <a href="#contenido">2. Contenido</a>
+        <a href="#interaccion">3. Interacción</a>
+        <a href="#evaluacion">4. Evaluación</a>
+        <a href="#cierre">5. Cierre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- ==================== 1. INTRODUCCIÓN ==================== -->
+    <section class="module-section" id="introduccion" aria-labelledby="h-intro">
+      <span class="section-tag">Parte 1 · Introducción</span>
+      <h1 id="h-intro">¿Cómo funciona un código QR? Anatomía, codificación y seguridad básica</h1>
+
+      <div class="callout accent">
+        <div class="callout-title">¿Para qué te sirve este módulo?</div>
+        <p>Todos los días escaneas códigos QR en menús, boletos, pagos o carteles sin ver qué guardan ni si son seguros. En este módulo descubrirás cómo funciona el sistema detrás de esos cuadritos negros y blancos para aprovecharlos con criterio y evitar riesgos en tu teléfono.</p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Audiencia</div>
+          <div class="meta-value">Personas adultas y estudiantes universitarios de primer año sin conocimientos previos de programación.</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Modalidad</div>
+          <div class="meta-value">100 % asincrónico y autosuficiente (se avanza en orden sin clases en vivo).</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Tiempo total estimado</div>
+          <div class="meta-value">4 horas 30 minutos obligatorias (+ 20 min opcionales).</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Autor</div>
+          <div class="meta-value">Jared Jomar Cruz Colón · Ingeniería en Computadoras (UPR Mayagüez)</div>
+        </div>
+      </div>
+
+      <h2>Al terminar este módulo podrás</h2>
+      <ol>
+        <li><strong>Identificar</strong> las partes estructurales de un código QR (patrones de posición, zona de silencio y módulos) en un diagrama o código real.</li>
+        <li><strong>Explicar</strong> con tus propias palabras cómo un código QR convierte texto breve en patrones binarios y recupera datos mediante corrección de errores.</li>
+        <li><strong>Justificar</strong> si un código QR cotidiano es legible y seguro antes de abrir su destino, apoyándote en criterios verificables.</li>
+      </ol>
+
+      <h2>Lo que haces, en orden, y cuánto toma</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Paso</th>
+              <th>Pieza del módulo</th>
+              <th>Para qué sirve</th>
+              <th>Tiempo estimado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Introducción:</strong> mapa, objetivos y fechas</td>
+              <td>Ubicar qué harás, en qué orden y para cuándo.</td>
+              <td>10 min</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Contenido · Video:</strong> ¿Cómo funciona un código QR?</td>
+              <td>Ver las partes del QR, el ejemplo «Hola» y la corrección de errores.</td>
+              <td>15 min</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Contenido · Lectura y diagrama:</strong> Anatomía, binario y seguridad</td>
+              <td>Profundizar en cada parte, niveles de daño y riesgos de enlaces.</td>
+              <td>35 min</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Contenido · Para profundizar (opcional):</strong> Recursos DENSO WAVE</td>
+              <td>Consultar la especificación original si deseas ampliar.</td>
+              <td>20 min (opcional)</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Interacción · Práctica:</strong> Laboratorio y diagnóstico QR (sin nota)</td>
+              <td>Probar casos de fallo y simular daño antes de la tarea evaluada.</td>
+              <td>45 min</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>Interacción · Foro:</strong> Caso de Camila en el recinto</td>
+              <td>Decidir y discutir seguridad y legibilidad con tus compañeros.</td>
+              <td>45 min</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>Evaluación · Tarea:</strong> Auditoría y diseño de un QR verificado + rúbrica</td>
+              <td>Demostrar los tres objetivos con evidencia propia y bitácora del camino.</td>
+              <td>1 h 50 min</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>Cierre:</strong> Resumen y lista de verificación</td>
+              <td>Comprobar que completaste todo antes de cerrar la semana.</td>
+              <td>10 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Fechas del módulo</h2>
+      <ul>
+        <li><strong>Apertura del módulo:</strong> miércoles, 2 de diciembre de 2026, 8:00 a. m.</li>
+        <li><strong>Práctica interactiva y aportación inicial al foro:</strong> domingo, 6 de diciembre de 2026, 11:59 p. m.</li>
+        <li><strong>Respuestas a dos pares en el foro y entrega de la tarea final:</strong> martes, 8 de diciembre de 2026, 11:59 p. m. (no se aceptan entregas tardías).</li>
+      </ul>
+      <p class="muted"><em>Nota: Las fechas anteriores ilustran una semana regular de miércoles a martes para organizar el ritmo del módulo.</em></p>
+    </section>
+
+    <!-- ==================== 2. CONTENIDO ==================== -->
+    <section class="module-section" id="contenido" aria-labelledby="h-contenido">
+      <span class="section-tag">Parte 2 · Contenido</span>
+      <h2 id="h-contenido">Materiales de aprendizaje</h2>
+
+      <h3>2.1 Medio principal · Video: ¿Cómo funciona un código QR? (15 min)</h3>
+      <p><strong>Para qué ver este video:</strong> Mira este video antes de la lectura y la práctica (5:27 de duración más pausas por capítulos; 15 min estimados). Te presenta de forma visual qué es un código QR, cuáles son sus partes, cómo guarda la palabra «Hola» y por qué tolera cierto daño.</p>
+
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/khsvczLEqEw?rel=0"
+          title="Video educativo: ¿Cómo funciona un código QR? por Jared Jomar Cruz Colón"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <p>
+        El video incluye subtítulos corregidos en español (actívalos con el botón CC del reproductor). Si prefieres verlo directamente en la plataforma de video:
+        <a href="https://youtu.be/khsvczLEqEw" target="_blank" rel="noopener noreferrer">Abrir el video «¿Cómo funciona un código QR?» en YouTube (No listado, 5:27)</a>.
+      </p>
+
+      <details class="transcript">
+        <summary>Leer la transcripción completa del video (alternativa accesible de texto)</summary>
+        <div class="transcript-body">
+          <p><strong>Escena 1 · Introducción (0:04–0:34):</strong> Imagina que estás en un restaurante y quieres ver el menú. En la mesa hay un código QR. Sacas el celular, lo escaneas y en segundos aparece el menú en la pantalla. Pero, ¿cómo funciona eso? ¿Cómo puede un teléfono entender un dibujo hecho de cuadritos negros y blancos? Aunque parece algo sencillo, detrás hay un sistema que permite guardar y leer información. En este video te voy a explicar cómo funciona un código QR, cuáles son sus partes y qué hace el celular cuando lo escanea. No necesitas saber programar para entenderlo.</p>
+          <p><strong>Escena 2 · ¿Qué es un código QR? (0:34–1:12):</strong> Primero, ¿qué es exactamente un código QR? Las siglas QR vienen de <em>Quick Response</em>, que significa respuesta rápida. Es un tipo de código que permite almacenar información utilizando una cuadrícula de cuadros pequeños. A diferencia de un código de barras tradicional, que utiliza líneas, el QR organiza sus datos en dos dimensiones: horizontal y vertical. Por eso puede guardar más información que muchos códigos de barras convencionales. Y algo importante: un QR no siempre contiene un enlace de internet. También puede guardar texto, información de contacto y otros datos. Todo depende de lo que se haya colocado dentro del código.</p>
+          <p><strong>Escena 3 · Las partes de un código QR (1:12–1:52):</strong> Ahora vamos a mirar un código QR más de cerca. ¿Ves esos tres cuadrados grandes que están en las esquinas? Se llaman patrones de posición. Su función es ayudar al celular a encontrar el código y reconocer su orientación. Por eso puedes escanear un QR aunque esté un poco inclinado. También hay un espacio blanco alrededor del código. Ese borde se conoce como zona de silencio y sirve para separarlo de lo que tiene alrededor. Finalmente, están los cuadritos pequeños, llamados módulos. Algunos forman patrones necesarios para leer el código y otros representan información. O sea, cada parte cumple una función.</p>
+          <p><strong>Escena 4 · ¿Cómo guarda información? (1:52–2:33):</strong> Vamos a usar un ejemplo sencillo. Supongamos que queremos guardar la palabra «Hola» dentro de un código QR. El programa que crea el código primero convierte ese texto en unos y ceros. Esos valores representan la información en un formato que una computadora puede procesar. Después, el programa organiza los datos dentro de la cuadrícula, siguiendo las reglas del formato QR. También añade información adicional que ayuda a detectar y corregir ciertos errores. El resultado es el patrón de cuadros negros y blancos que conocemos. Y algo importante: no significa que cada cuadrito represente una letra. Es el patrón completo el que permite recuperar el mensaje.</p>
+          <p><strong>Escena 5 · ¿Cómo lo lee el celular? (2:33–3:16):</strong> Ahora que sabemos cómo se guarda la información, vamos a ver cómo el celular la lee. Primero, la cámara captura una imagen del código. Después, el programa busca los tres patrones de posición para identificar dónde está el QR. Con esa información puede reconocer su orientación y ajustar la imagen si está inclinada. Luego analiza la cuadrícula e interpreta los datos que contiene. Si encuentra ciertos errores, intenta corregirlos utilizando la información adicional del código. Finalmente, reconstruye el mensaje original. Si el QR guardaba la palabra «Hola», eso es lo que aparecerá en pantalla. O sea, el celular no está adivinando. Simplemente está decodificando la información que ya estaba guardada.</p>
+          <p><strong>Escena 6 · ¿Por qué funciona aunque esté dañado? (3:16–3:53):</strong> Hay algo curioso sobre los códigos QR. Algunos pueden seguir funcionando aunque tengan una parte manchada o tapada. ¿Cómo es posible? Esto ocurre gracias a un mecanismo llamado corrección de errores. Cuando se crea un QR, se añade información adicional que puede ayudar a recuperar ciertos datos si una parte del código se pierde. Existen diferentes niveles de corrección de errores. Pero eso no significa que cualquier código dañado vaya a funcionar. Si el daño es demasiado grande, o afecta partes importantes, puede que el celular no consiga leerlo. Así que el sistema ayuda, pero tiene sus límites.</p>
+          <p><strong>Escena 7 · Ejemplo práctico (3:53–4:31):</strong> Vamos a juntar todo lo que hemos aprendido. ¿Recuerdas que antes utilizamos la palabra «Hola»? Pues aquí tenemos un código QR que guarda exactamente ese mensaje. Cuando el celular lo escanea, primero identifica los patrones de posición. Después interpreta la información de la cuadrícula y reconstruye el texto original. Y ahí está: aparece la palabra «Hola» en pantalla. Ahora imagina que en lugar de texto guardamos una dirección de internet. El teléfono podría reconocerla y ofrecerte la opción de abrirla. Pero cuidado: no todos los enlaces son seguros. Por eso, antes de entrar a una página mediante un QR, conviene verificar la dirección.</p>
+          <p><strong>Escena 8 · Resumen y cierre (4:31–5:17):</strong> Vamos a repasar lo que aprendimos. Un código QR es una forma de almacenar información utilizando una cuadrícula. Los tres cuadrados grandes ayudan al celular a localizarlo y reconocer su orientación. Después, el programa interpreta los datos y reconstruye la información original. Y gracias a la corrección de errores, algunos códigos pueden seguir funcionando aunque estén parcialmente dañados. Ahora piensa en estas preguntas: ¿Para qué sirven los cuadrados grandes de las esquinas? ¿Qué hace el celular cuando escanea un QR? ¿Y por qué algunos códigos dañados todavía funcionan? Si puedes responderlas, ya entiendes las ideas principales. Así que la próxima vez que escanees un código QR, ya sabes qué ocurre detrás de esos cuadritos.</p>
+        </div>
+      </details>
+
+      <div class="transparency-note">
+        <strong>Créditos y transparencia del video:</strong> Video desarrollado por Jared Jomar Cruz Colón (Macrotarea 1, EDPE 3077). Código QR de ejemplo generado localmente con Python (<code>qrcode</code>, MIT). Fuentes técnicas: DENSO WAVE; ISO/IEC 18004:2024; Mayer (2017). <em>Nota de transparencia de IA:</em> investigación inicial con GPT Deep Research, borrador con GPT, revisión y montaje con Muse y FFmpeg, y narración con voz sintética («Determined Lighthouse», Meta AI); todo verificado por el autor contra las fuentes originales.
+      </div>
+
+      <h3>2.2 Segundo formato · Lectura guiada y diagrama interactivo (35 min)</h3>
+      <p><strong>Para qué leer esta guía:</strong> Lee esta guía después de ver el video y explora el diagrama interactivo para distinguir cada parte del código QR, entender los cuatro niveles de corrección de errores y aplicar las reglas de seguridad que necesitarás en el laboratorio práctico y en la tarea final.</p>
+
+      <h4>1. De una dimensión (barras) a dos dimensiones (matriz QR)</h4>
+      <p>Un código de barras tradicional guarda datos solo de izquierda a derecha (una dimensión), por eso suele guardar apenas un número de producto. Un código QR (<em>Quick Response</em>, creado por DENSO WAVE en 1994) organiza cuadros blancos y negros —llamados <strong>módulos</strong>— tanto en horizontal como en vertical. Esa segunda dimensión multiplica el espacio disponible y permite guardar enlaces web, texto breve, credenciales de Wi-Fi o tarjetas de contacto.</p>
+
+      <h4>2. Anatomía de un código QR (inspector interactivo)</h4>
+      <p>Pulsa cada botón para resaltar en el diagrama qué parte estás observando y cuál es su función exacta cuando tu celular intenta leer el código.</p>
+
+      <div class="anatomy-grid">
+        <div class="qr-diagram-box">
+          <svg id="anatomySvg" viewBox="0 0 250 250" role="img" aria-labelledby="svg-title svg-desc">
+            <title id="svg-title">Diagrama anatómico de un código QR</title>
+            <desc id="svg-desc">Cuadrícula simplificada de un código QR con tres patrones de posición en las esquinas, zona de silencio blanca alrededor, patrón de temporización, módulos de datos y bloques de corrección de errores.</desc>
+            <!-- Zona de silencio -->
+            <rect id="part-quiet" x="2" y="2" width="246" height="246" rx="8" fill="#FFFFFF" stroke="#B6C2D4" stroke-width="3" stroke-dasharray="6 4"/>
+            <!-- Fondo interno de cuadrícula -->
+            <rect x="25" y="25" width="200" height="200" fill="#FFFFFF"/>
+            <!-- Patrones de posición (3 esquinas) -->
+            <g id="part-finder" fill="#162B4D">
+              <!-- Superior izquierda -->
+              <rect x="25" y="25" width="56" height="56"/>
+              <rect x="33" y="33" width="40" height="40" fill="#FFFFFF"/>
+              <rect x="41" y="41" width="24" height="24"/>
+              <!-- Superior derecha -->
+              <rect x="169" y="25" width="56" height="56"/>
+              <rect x="177" y="33" width="40" height="40" fill="#FFFFFF"/>
+              <rect x="185" y="41" width="24" height="24"/>
+              <!-- Inferior izquierda -->
+              <rect x="25" y="169" width="56" height="56"/>
+              <rect x="33" y="177" width="40" height="40" fill="#FFFFFF"/>
+              <rect x="41" y="185" width="24" height="24"/>
+            </g>
+            <!-- Patrones de temporización -->
+            <g id="part-timing" fill="#162B4D">
+              <rect x="92" y="73" width="8" height="8"/>
+              <rect x="108" y="73" width="8" height="8"/>
+              <rect x="124" y="73" width="8" height="8"/>
+              <rect x="140" y="73" width="8" height="8"/>
+              <rect x="156" y="73" width="8" height="8"/>
+              <rect x="73" y="92" width="8" height="8"/>
+              <rect x="73" y="108" width="8" height="8"/>
+              <rect x="73" y="124" width="8" height="8"/>
+              <rect x="73" y="140" width="8" height="8"/>
+              <rect x="73" y="156" width="8" height="8"/>
+            </g>
+            <!-- Módulos de datos -->
+            <g id="part-data" fill="#1F242D">
+              <rect x="92" y="33" width="12" height="12"/>
+              <rect x="116" y="33" width="12" height="12"/>
+              <rect x="140" y="45" width="12" height="12"/>
+              <rect x="104" y="49" width="12" height="12"/>
+              <rect x="92" y="92" width="12" height="12"/>
+              <rect x="116" y="92" width="12" height="12"/>
+              <rect x="140" y="92" width="12" height="12"/>
+              <rect x="104" y="116" width="12" height="12"/>
+              <rect x="128" y="116" width="12" height="12"/>
+              <rect x="152" y="116" width="12" height="12"/>
+              <rect x="92" y="140" width="12" height="12"/>
+              <rect x="128" y="140" width="12" height="12"/>
+              <rect x="169" y="92" width="12" height="12"/>
+              <rect x="193" y="104" width="12" height="12"/>
+              <rect x="209" y="128" width="12" height="12"/>
+            </g>
+            <!-- Bloques de corrección de errores -->
+            <g id="part-ecc" fill="#1F242D">
+              <rect x="104" y="169" width="12" height="12"/>
+              <rect x="128" y="169" width="12" height="12"/>
+              <rect x="152" y="181" width="12" height="12"/>
+              <rect x="176" y="169" width="12" height="12"/>
+              <rect x="200" y="181" width="12" height="12"/>
+              <rect x="116" y="197" width="12" height="12"/>
+              <rect x="140" y="209" width="12" height="12"/>
+              <rect x="169" y="201" width="12" height="12"/>
+              <rect x="197" y="209" width="12" height="12"/>
+            </g>
+          </svg>
+          <p class="muted" style="margin-top:8px;">Diagrama interactivo de las 5 zonas de un QR.</p>
+        </div>
+
+        <div>
+          <div class="part-buttons" role="group" aria-label="Partes del código QR">
+            <button type="button" class="part-btn" data-part="finder" aria-pressed="true">Patrones de posición</button>
+            <button type="button" class="part-btn" data-part="quiet" aria-pressed="false">Zona de silencio</button>
+            <button type="button" class="part-btn" data-part="timing" aria-pressed="false">Temporización</button>
+            <button type="button" class="part-btn" data-part="data" aria-pressed="false">Módulos de datos</button>
+            <button type="button" class="part-btn" data-part="ecc" aria-pressed="false">Corrección de errores</button>
+          </div>
+          <div class="anatomy-panel" id="anatomyPanel" aria-live="polite">
+            <h4>Patrones de posición (3 esquinas)</h4>
+            <p>Son los tres cuadrados grandes con un centro oscuro. Le indican a la cámara dónde empieza el código, qué tamaño tiene y hacia qué lado está girado. Si tapas uno de los tres, la mayoría de los lectores no logra ubicar la cuadrícula.</p>
+          </div>
+        </div>
+      </div>
+
+      <h4>3. Cómo pasa una palabra a cuadritos (y vuelve a ser texto)</h4>
+      <ol>
+        <li><strong>Codificación binaria:</strong> El programa convierte cada carácter (por ejemplo, «Hola») en secuencias de ceros y unos (bytes), junto con un encabezado que indica el tipo de dato y la longitud.</li>
+        <li><strong>Respaldo contra errores:</strong> Un algoritmo matemático (Reed-Solomon) genera bloques adicionales de recuperación y los mezcla con los datos dentro de la cuadrícula.</li>
+        <li><strong>Módulos y contraste:</strong> Los unos y ceros se dibujan como cuadros oscuros y claros. El escáner necesita suficiente contraste entre ambos colores y un borde despejado (<strong>zona de silencio</strong>) para separar el código del fondo.</li>
+        <li><strong>Lectura en el celular:</strong> La cámara localiza los tres patrones de posición, endereza la perspectiva, lee los módulos en orden y usa los bloques de respaldo si alguna zona está manchada.</li>
+      </ol>
+
+      <h4>4. Los cuatro niveles de corrección de errores</h4>
+      <p>Al generar un código QR se elige cuánta información de respaldo incluir. Más respaldo permite resistir más daño, pero produce más cuadritos (un QR más denso):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nivel</th>
+              <th>Recuperación aproximada</th>
+              <th>Cuándo conviene usarlo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nivel L (Bajo)</strong></td>
+              <td>Hasta ~7 % del área</td>
+              <td>Pantallas limpias o enlaces largos donde se necesita un código con menos cuadritos.</td>
+            </tr>
+            <tr>
+              <td><strong>Nivel M (Medio)</strong></td>
+              <td>Hasta ~15 % del área</td>
+              <td>Uso general equilibrado: documentos, presentaciones y sitios web.</td>
+            </tr>
+            <tr>
+              <td><strong>Nivel Q (Cuartil)</strong></td>
+              <td>Hasta ~25 % del área</td>
+              <td>Carteles impresos, folletos o empaques expuestos a dobleces y desgaste.</td>
+            </tr>
+            <tr>
+              <td><strong>Nivel H (Alto)</strong></td>
+              <td>Hasta ~30 % del área</td>
+              <td>Etiquetas industriales, exteriores o códigos que incluyen un pequeño logotipo central.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>5. Seguridad y legibilidad: qué revisar antes de abrir un enlace</h4>
+      <p>Un código QR no ejecuta magia ni es «bueno» por defecto: es solo un empaque visual para un texto o una dirección web. Por eso debes revisar tres criterios antes de abrir lo que esconde:</p>
+      <ul>
+        <li><strong>Inspecciona la vista previa del enlace:</strong> Antes de tocar la notificación de tu cámara, lee el dominio completo. Desconfía de enlaces acortados anónimos (<code>bit.ly</code>, <code>tinyurl</code>) pegados como calcomanías sobre carteles públicos (técnica conocida como <em>quishing</em> o phishing con QR).</li>
+        <li><strong>Verifica el contexto físico:</strong> ¿El cartel dice quién lo publica y por qué deberías escanearlo? ¿Parece una etiqueta pegada encima de otro código original?</li>
+        <li><strong>Comprueba la legibilidad técnica:</strong> Un QR confiable respeta la zona de silencio blanca alrededor, usa colores con alto contraste (oscuro sobre fondo claro, nunca invertido sin probar) y mantiene sus tres patrones de posición intactos.</li>
+      </ul>
+
+      <div class="transparency-note">
+        <strong>Créditos y transparencia de la lectura:</strong> Lectura guiada redactada para este módulo por Jared Jomar Cruz Colón a partir del guion verificado de Macrotarea 1 y de las especificaciones públicas de DENSO WAVE e ISO/IEC 18004:2024. <em>Nota de transparencia de IA:</em> se utilizó asistencia de IA para estructurar el formato web accesible y el diagrama SVG interactivo; el autor revisó la exactitud técnica, los ejemplos y la claridad para la audiencia.
+      </div>
+
+      <h3>2.3 Para profundizar (opcional · 20 min)</h3>
+      <p>Si deseas consultar las fuentes técnicas originales del creador del código QR (no es obligatorio para las entregas):</p>
+      <ul>
+        <li><a href="https://www.qrcode.com/en/about/" target="_blank" rel="noopener noreferrer">About QR Code — DENSO WAVE (sitio oficial en inglés)</a>: historia del estándar, estructura de la matriz y usos. <em>Crédito:</em> DENSO WAVE INCORPORATED, licencia informativa web.</li>
+        <li><a href="https://www.qrcode.com/en/about/error_correction.html" target="_blank" rel="noopener noreferrer">Error correction feature — DENSO WAVE (sitio oficial en inglés)</a>: explicación original de los niveles L, M, Q y H. <em>Crédito:</em> DENSO WAVE INCORPORATED.</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 3. INTERACCIÓN ==================== -->
+    <section class="module-section" id="interaccion" aria-labelledby="h-interaccion">
+      <span class="section-tag">Parte 3 · Interacción</span>
+      <h2 id="h-interaccion">Actividad práctica, intercambio y acompañamiento</h2>
+
+      <h3>3.1 Actividad de aprendizaje · Laboratorio y diagnóstico QR (45 min · sin nota)</h3>
+      <div class="callout">
+        <div class="callout-title">Instrucciones completas (sigue estos 7 pasos en orden)</div>
+        <ol>
+          <li><strong>Para qué:</strong> Practicarás los objetivos 1, 2 y 3 diagnosticando fallos reales y probando cómo cambian la zona de silencio y la corrección de errores antes de hacer la tarea evaluada.</li>
+          <li><strong>Qué haces:</strong>
+            <ol>
+              <li>Responde los <strong>4 casos de diagnóstico</strong> eligiendo qué ocurre y por qué.</li>
+              <li>Usa el <strong>Simulador QR en vivo</strong> escribiendo un texto corto (por ejemplo, «Hola» o un aviso inventado) y prueba cambiar el nivel de corrección, quitar la zona de silencio o aplicar daño parcial.</li>
+              <li>Redacta <strong>dos reglas personales breves</strong> (1 de legibilidad y 1 de seguridad) en la caja de comprobación y pulsa «Verificar mis reglas».</li>
+            </ol>
+          </li>
+          <li><strong>Qué produces:</strong> Tus decisiones comprobadas en pantalla y tus dos reglas personales (no se entrega ningún archivo; esta práctica es formativa y no cuenta para nota).</li>
+          <li><strong>Dónde y cuándo:</strong> Aquí mismo en esta página, antes de participar en el foro del <strong>domingo 6 de diciembre a las 11:59 p. m.</strong></li>
+          <li><strong>Cómo sabes que va bien:</strong> Cada caso muestra retroalimentación inmediata. Si fallas más de un caso, vuelve al diagrama de la Parte 2 y vuelve a intentarlo las veces que necesites.</li>
+          <li><strong>Cuánto toma:</strong> Unos 45 minutos.</li>
+          <li><strong>Si te atascas:</strong> Escribe tu duda en el Foro de dudas del curso o usa el enlace de ayuda en la Parte 5 (Cierre).</li>
+        </ol>
+      </div>
+
+      <h4>Parte A · Diagnostica 4 situaciones con códigos QR</h4>
+      <div id="casesContainer"></div>
+
+      <h4>Parte B · Simulador QR en vivo: codificación, zona de silencio y daño</h4>
+      <p>Todo ocurre localmente en tu navegador: el texto que escribas no se envía a ningún servidor. Prueba «Hola» con distintos niveles de corrección y observa cómo cambia la cuadrícula y qué pasa cuando se pierde el borde blanco o un patrón de posición.</p>
+
+      <div class="qr-lab">
+        <div>
+          <div class="form-row">
+            <label for="qrTextInput">Texto o enlace ficticio para codificar (máximo 80 caracteres):</label>
+            <input type="text" id="qrTextInput" value="Hola" maxlength="80">
+          </div>
+          <div class="form-row">
+            <label for="qrEccSelect">Nivel de corrección de errores:</label>
+            <select id="qrEccSelect">
+              <option value="L">Nivel L (~7 % de recuperación)</option>
+              <option value="M" selected>Nivel M (~15 % de recuperación)</option>
+              <option value="Q">Nivel Q (~25 % de recuperación)</option>
+              <option value="H">Nivel H (~30 % de recuperación)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="qrDamageSelect">Simular condición física del código:</label>
+            <select id="qrDamageSelect">
+              <option value="none" selected>Código intacto con zona de silencio</option>
+              <option value="no-quiet">Sin zona de silencio (borde oscuro pegado)</option>
+              <option value="center-10">Mancha en el centro (~10 % del área)</option>
+              <option value="center-25">Mancha grande en el centro (~25 % del área)</option>
+              <option value="finder-corner">Daño sobre patrón de posición superior izquierdo</option>
+            </select>
+          </div>
+          <p class="muted" id="qrBinaryInfo" aria-live="polite"></p>
+        </div>
+
+        <div class="qr-preview-wrap">
+          <div class="qr-canvas-stage" id="qrStage" aria-live="polite"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn" id="downloadQrBtn">Descargar este QR (PNG)</button>
+          </div>
+          <div class="damage-note" id="qrDamageNote">
+            Código completo con margen blanco (zona de silencio) y patrones de posición intactos: escaneará sin dificultad.
+          </div>
+        </div>
+      </div>
+
+      <h4>Parte C · Formula tus 2 reglas personales de verificación</h4>
+      <div class="case-card">
+        <div class="form-row">
+          <label for="ruleDraft">Escribe 2 reglas breves (una sobre legibilidad física y otra sobre seguridad del enlace antes de abrirlo):</label>
+          <textarea id="ruleDraft" rows="3" placeholder="Ejemplo: 1) Comprobar que el QR tenga borde blanco y alto contraste. 2) Leer el dominio completo en la vista previa antes de tocar el enlace."></textarea>
+        </div>
+        <button type="button" class="btn primary" id="checkRulesBtn">Verificar mis reglas</button>
+        <div class="feedback" id="rulesFeedback" aria-live="polite"></div>
+      </div>
+
+      <h3>3.2 Consigna de foro · ¿Es seguro escanear ese QR? (45 min)</h3>
+      <div class="callout accent">
+        <div class="callout-title">Caso para discusión: Camila y el cartel del recinto</div>
+        <p><strong>Contexto:</strong> Camila (personaje ficticio) es estudiante de primer año en Mayagüez. Al salir de clase ve en un tablón de anuncios un papel impreso que dice: <em>«¡Gana una tarjeta de regalo de $50! Escanea aquí ahora»</em>. El cartel no muestra el nombre de ninguna oficina ni dirección web escrita, tiene una calcomanía pegada encima de otro texto viejo y su código QR está recortado casi al ras de los cuadritos negros superiores, sin borde blanco arriba.</p>
+        <p><strong>Tarea:</strong> Decide qué debe hacer Camila antes de escanear o descartar el cartel y explica: (1) qué problema de diseño o legibilidad observas en el código, y (2) qué riesgo de seguridad representa la situación.</p>
+        <p><strong>Producto:</strong> Publica una aportación escrita de <strong>120 a 180 palabras</strong>.</p>
+        <p><strong>Evidencia:</strong> Respalda tu decisión usando al menos <strong>dos conceptos</strong> del video o la lectura (por ejemplo: <em>zona de silencio</em>, <em>patrones de posición</em>, <em>corrección de errores</em> o <em>verificación previa del dominio</em>).</p>
+        <p><strong>Respuestas a tus pares:</strong> Lee y responde a <strong>dos compañeros</strong>. En cada respuesta haz al menos uno de estos movimientos: ampliar con otro ejemplo cotidiano, señalar un detalle técnico omitido o discrepar con argumentos basados en el contenido. Un elogio sin argumento no cuenta como respuesta.</p>
+        <p><strong>Fechas:</strong> Publicación inicial hasta el <strong>domingo 6 de diciembre de 2026, 11:59 p. m.</strong>; dos respuestas a compañeros hasta el <strong>martes 8 de diciembre de 2026, 11:59 p. m.</strong></p>
+        <p><strong>Dónde ocurre el intercambio y criterio:</strong> En la plataforma del curso (Foro semanal de Moodle o muro colaborativo enlazado) publicarás tu respuesta. Puedes usar la lista de comprobación debajo para revisar tu borrador antes de enviarlo. Se evaluará con la rúbrica de 3 criterios que aparece a continuación.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio del foro</th>
+              <th>Qué se espera observar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Uso del contenido</td>
+              <td>Integra con exactitud al menos dos conceptos técnicos del video o la lectura.</td>
+            </tr>
+            <tr>
+              <td>Decisión y razonamiento</td>
+              <td>Identifica tanto el fallo físico/legibilidad como el riesgo de seguridad y justifica su recomendación.</td>
+            </tr>
+            <tr>
+              <td>Respuestas y puntualidad</td>
+              <td>Responde a dos compañeros aportando evidencia o análisis constructivo dentro de las fechas establecidas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="case-card">
+        <div class="form-row">
+          <label for="forumDraft">Borrador opcional para probar tu extensión (120–180 palabras, se queda solo en tu dispositivo):</label>
+          <textarea id="forumDraft" rows="4" placeholder="Escribe aquí tu borrador para verificar el conteo de palabras antes de pegarlo en el foro del curso..."></textarea>
+        </div>
+        <p class="muted" id="wordCountOut" aria-live="polite">Palabras escritas: 0 (meta: 120 a 180 palabras).</p>
+      </div>
+
+      <h3>3.3 Plan de presencia del docente</h3>
+      <div class="callout">
+        <div class="callout-title">Cómo te acompaño durante la semana</div>
+        <p>Abro el módulo el <strong>miércoles a las 8:00 a. m.</strong> con un anuncio de bienvenida y un recordatorio de los tiempos. Entro al foro el <strong>viernes</strong> (para revisar las primeras dudas y orientar el tono) y el <strong>lunes</strong> (para conectar ideas entre compañeros, aportar contraejemplos y ayudar a quienes falten por recibir respuesta), y cierro la discusión el <strong>martes por la noche</strong> con una síntesis escrita de las conclusiones del grupo. Contesto mensajes de dudas en un máximo de 24 horas hábiles y devuelvo la tarea evaluada con comentarios individuales dentro de los 5 días posteriores al cierre.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EVALUACIÓN ==================== -->
+    <section class="module-section" id="evaluacion" aria-labelledby="h-evaluacion">
+      <span class="section-tag">Parte 4 · Evaluación</span>
+      <h2 id="h-evaluacion">Tarea aplicada · Auditoría y diseño de un código QR verificado (1 h 50 min · 100 pts)</h2>
+
+      <div class="callout">
+        <div class="callout-title">Instrucciones completas de la tarea (7 elementos)</div>
+        <ol>
+          <li><strong>Propósito:</strong> Demostrarás los tres objetivos del módulo auditando un código QR real de tu entorno cotidiano (Nivel 4: simulación en contexto real) y diseñando un código QR legible y seguro con evidencia de tu proceso.</li>
+          <li><strong>Producto:</strong> Un archivo PDF titulado <code>Apellido_TareaQR.pdf</code> (2 a 3 páginas) que incluya:
+            <ul>
+              <li><strong>Parte A · Auditoría de un QR cotidiano:</strong> Foto o captura del código QR analizado donde señales sus tres patrones de posición, la zona de silencio y el área de módulos; su destino exacto al escanearlo; y tu veredicto justificado sobre su legibilidad y seguridad.</li>
+              <li><strong>Parte B · Explicación con tus propias palabras:</strong> Párrafo breve (100–150 palabras) que explique cómo un texto se convierte en módulos binarios y por qué la corrección de errores tiene límites.</li>
+              <li><strong>Parte C · Tu código QR diseñado y bitácora del camino:</strong> Un código QR creado por ti (por ejemplo, en el simulador de la Parte 3 o con una herramienta gratuita) con un enlace real seguro o un texto de aviso comunitario, acompañado de una <strong>bitácora corta de verificación</strong> (3 pasos: qué probaste —contraste, zona de silencio, vista previa y daño simulado—, qué resultado dio y qué ajustaste).</li>
+            </ul>
+          </li>
+          <li><strong>Pasos recomendados:</strong> (1) Selecciona tu código QR real o uno de los 3 casos ficticios de respaldo; (2) toma la foto/captura y anota sus partes; (3) escanea sin abrir automáticamente el enlace y anota el dominio exacto; (4) genera tu propio QR y registra las pruebas en la bitácora de 3 pasos; (5) revisa el documento contra la rúbrica y guárdalo como PDF etiquetado.</li>
+          <li><strong>Uso de la inteligencia artificial:</strong> Puedes usar IA para revisar ortografía o estructurar tus notas, pero <strong>la inspección del código QR, la explicación con tus palabras y las pruebas de la bitácora deben ser tuyas</strong>. Si usas IA, añade una nota al final indicando qué herramienta usaste, para qué y qué verificaste personalmente. No subas fotos donde aparezcan rostros ni datos privados de otras personas.</li>
+          <li><strong>Entrega:</strong> Sube el archivo <code>Apellido_TareaQR.pdf</code> en el buzón «Tarea del módulo: Auditoría QR» de la plataforma del curso antes del <strong>martes 8 de diciembre de 2026 a las 11:59 p. m.</strong> No se aceptan entregas tardías.</li>
+          <li><strong>Criterios:</strong> Se evalúa con la rúbrica analítica de cuatro criterios visible justo debajo (100 puntos; nivel Competente = 80 %).</li>
+          <li><strong>Ayuda:</strong> Si tienes dudas sobre la tarea o los casos, pregunta en el Foro de dudas del curso o escribe al docente antes del lunes por la noche.</li>
+        </ol>
+      </div>
+
+      <div class="callout ok">
+        <div class="callout-title">Opción de privacidad: casos ficticios equivalentes</div>
+        <p>Si prefieres no fotografiar ni compartir códigos de lugares que frecuentas, puedes realizar la Parte A escogiendo <strong>uno de estos tres casos ficticios</strong> (tienen la misma estructura y se evalúan con exactamente los mismos criterios):</p>
+        <ul>
+          <li><strong>Caso 1 (Menú):</strong> Calcomanía impresa sobre la mesa que abre <code>https://menulocal-pr.example/carta.pdf</code>, impresa en negro sobre fondo blanco con 4 mm de margen blanco y una esquina ligeramente rayada fuera de los tres cuadrados grandes.</li>
+          <li><strong>Caso 2 (Cartel):</strong> Afiche de taller estudiantil con un QR rojo claro sobre papel amarillo, sin dirección web impresa, que al previsualizar apunta a <code>http://bit.ly/3xTallerFree</code>.</li>
+          <li><strong>Caso 3 (Paquete):</strong> Etiqueta logística en blanco y negro pegada en la esquina doblada de una caja, con uno de los tres patrones de posición partido por el doblez.</li>
+        </ul>
+      </div>
+
+      <h3>Rúbrica analítica de evaluación (100 puntos)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Excelente (100 %)</th>
+              <th>Competente (80 %)</th>
+              <th>En desarrollo (60 %)</th>
+              <th>Insuficiente (32–33 %)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Identificación anatómica del QR (25 pts)</strong></td>
+              <td><strong>25 pts:</strong> Señala correctamente los tres patrones de posición, la zona de silencio y el área de módulos en el QR analizado y explica la función de cada parte.</td>
+              <td><strong>20 pts:</strong> Señala todas las partes principales, aunque la función de una de ellas queda descrita de forma general.</td>
+              <td><strong>15 pts:</strong> Identifica solo una o dos partes, o confunde la función de los patrones de posición y la zona de silencio.</td>
+              <td><strong>8 pts:</strong> No señala las partes en la imagen o las identifica de forma incorrecta.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Explicación del proceso y corrección de errores (25 pts)</strong></td>
+              <td><strong>25 pts:</strong> Explica con sus propias palabras la conversión a binario, la organización 2D y los límites de la corrección de errores con exactitud técnica y sin tecnicismos confusos.</td>
+              <td><strong>20 pts:</strong> Explica la codificación y la corrección de errores de forma comprensible, con una imprecisión menor en el rol de los módulos de respaldo.</td>
+              <td><strong>15 pts:</strong> Menciona conceptos aislados sin conectar cómo pasa el texto a cuadritos o por qué falla ante daños en esquinas clave.</td>
+              <td><strong>8 pts:</strong> Afirma que cada cuadrito es una letra o presenta errores conceptuales graves.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Evaluación de seguridad, legibilidad y justificación (30 pts)</strong></td>
+              <td><strong>30 pts:</strong> Evalúa contraste, zona de silencio y dominio exacto de destino; justifica su veredicto con al menos tres evidencias observables del código.</td>
+              <td><strong>24 pts:</strong> Evalúa legibilidad y seguridad y justifica su decisión con dos evidencias observables concretas.</td>
+              <td><strong>18 pts:</strong> Emite una opinión general sobre si es seguro o legible sin apoyarse en el dominio ni en evidencias visuales del código.</td>
+              <td><strong>10 pts:</strong> No justifica la decisión o recomienda abrir enlaces sin verificarlos.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Proceso (bitácora), comunicación y divulgación de IA (20 pts)</strong></td>
+              <td><strong>20 pts:</strong> Incluye bitácora completa de 3 pasos sobre su propio QR (pruebas y ajustes), redacción clara y nota de transparencia de IA completa (o declaración de no uso).</td>
+              <td><strong>16 pts:</strong> Presenta bitácora con pruebas realizadas y redacción clara, pero falta detallar qué ajustó tras probar o falta un dato menor de divulgación.</td>
+              <td><strong>12 pts:</strong> Entrega solo el QR final sin evidencia de las pruebas realizadas en la bitácora.</td>
+              <td><strong>6 pts:</strong> Falta la bitácora, la redacción impide comprender el trabajo o omite la divulgación requerida.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CIERRE ==================== -->
+    <section class="module-section" id="cierre" aria-labelledby="h-cierre">
+      <span class="section-tag">Parte 5 · Cierre</span>
+      <h2 id="h-cierre">Resumen y verificación antes de salir</h2>
+
+      <h3>Lo que te llevas de este módulo</h3>
+      <ul>
+        <li>Un código QR organiza datos en <strong>dos dimensiones</strong> y depende de tres <strong>patrones de posición</strong> y una <strong>zona de silencio</strong> para que la cámara lo ubique.</li>
+        <li>El texto se transforma en unos y ceros acompañados de bloques matemáticos de <strong>corrección de errores</strong> (niveles L, M, Q y H); ningún cuadrito equivale por sí solo a una letra.</li>
+        <li>La corrección de errores ayuda ante manchas moderadas, pero falla si el daño supera el nivel elegido o afecta el borde blanco o las esquinas de posición.</li>
+        <li>Escanear con criterio significa revisar el <strong>contraste</strong>, la integridad física y el <strong>dominio real del enlace</strong> antes de tocar para abrirlo.</li>
+      </ul>
+
+      <h3>¿Completaste todo? Lista de verificación</h3>
+      <ul class="checklist" id="closureChecklist">
+        <li><input type="checkbox" id="chk1"><label for="chk1">Revisé la Introducción, los 3 objetivos y las fechas del módulo (10 min).</label></li>
+        <li><input type="checkbox" id="chk2"><label for="chk2">Vi el video «¿Cómo funciona un código QR?» con subtítulos o leí su transcripción (15 min).</label></li>
+        <li><input type="checkbox" id="chk3"><label for="chk3">Leí la guía y exploré las 5 partes en el diagrama interactivo (35 min).</label></li>
+        <li><input type="checkbox" id="chk4"><label for="chk4">Completé los 4 casos y el simulador en vivo de la práctica sin nota (45 min).</label></li>
+        <li><input type="checkbox" id="chk5"><label for="chk5">Publiqué mi aportación (120–180 palabras) y dos respuestas en el foro de Camila (45 min).</label></li>
+        <li><input type="checkbox" id="chk6"><label for="chk6">Entregué el PDF <code>Apellido_TareaQR.pdf</code> con la auditoría, explicación y bitácora de 3 pasos (1 h 50 min).</label></li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">Lo que sigue después y dónde preguntar</div>
+        <p><strong>Próximo paso:</strong> En el siguiente tema aplicarás estos mismos hábitos de verificación de enlaces y contraste para detectar intentos de suplantación (<em>phishing</em>) por correo y mensajería móvil.</p>
+        <p><strong>¿Algo quedó en el aire?</strong> Publica tu consulta en el <strong>Foro de dudas del curso</strong> dentro de la plataforma o escribe al docente por mensajería del curso (respuesta en menos de 24 horas hábiles).</p>
+      </div>
+
+      <h3>Créditos y transparencia del módulo web</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso o componente</th>
+              <th>Autor</th>
+              <th>Fuente</th>
+              <th>Licencia / uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Video «¿Cómo funciona un código QR?»</td>
+              <td>Jared Jomar Cruz Colón</td>
+              <td><a href="https://youtu.be/khsvczLEqEw" target="_blank" rel="noopener noreferrer">YouTube (No listado)</a></td>
+              <td>Obra del autor (Macrotarea 1, EDPE 3077).</td>
+            </tr>
+            <tr>
+              <td>Librería <code>qrcode-generator</code> (v1.4.4)</td>
+              <td>Kazuhiko Arase</td>
+              <td><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a></td>
+              <td>MIT License (incluida localmente en <code>vendor/qrcode.js</code>).</td>
+            </tr>
+            <tr>
+              <td>Especificación y niveles de corrección QR</td>
+              <td>DENSO WAVE INCORPORATED / ISO</td>
+              <td><a href="https://www.qrcode.com/en/about/" target="_blank" rel="noopener noreferrer">qrcode.com</a> · ISO/IEC 18004:2024</td>
+              <td>Fuentes técnicas consultadas y citadas.</td>
+            </tr>
+            <tr>
+              <td>Diseño multimedia y DUA</td>
+              <td>R. E. Mayer (2021); CAST (2024)</td>
+              <td><a href="https://udlguidelines.cast.org" target="_blank" rel="noopener noreferrer">UDL Guidelines 3.0</a></td>
+              <td>Marcos pedagógicos citados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="transparency-note">
+        <strong>Nota de transparencia de inteligencia artificial:</strong> Esta página web fue construida con asistencia de inteligencia artificial (Antigravity / Gemini) para generar el HTML semántico, CSS accesible y simulador interactivo en JavaScript; la librería <code>qrcode-generator</code> (MIT) se integró localmente para codificación real sin enviar datos externos. El diseño pedagógico, la selección de objetivos, el contenido técnico, la consigna de intercambio, la tarea evaluada y la rúbrica fueron definidos y verificados por Jared Jomar Cruz Colón contra las fuentes técnicas y la guía del curso EDPE 3077.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Módulo desarrollado por Jared Jomar Cruz Colón · EDPE 3077 · Universidad de Puerto Rico, Recinto Universitario de Mayagüez · 2026.</p>
+  </footer>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
