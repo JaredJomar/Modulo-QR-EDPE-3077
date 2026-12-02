@@ -407,5 +407,10 @@
     );
     sections.forEach((s) => obs.observe(s));
   }
+  window.addEventListener("scroll", () => {
+    if (window.scrollY < 120) {
+      markStepVisited("introduccion");
+    }
+  }, { passive: true });
   updateProgress();
 })();
