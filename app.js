@@ -327,23 +327,23 @@
 
   // ==================== 4. RETO INDIVIDUAL Y CERTIFICADO ====================
   const finalQuestions = [
-    { prompt: "¿Qué función cumplen los tres patrones grandes ubicados en las esquinas?", options: ["Guardan el mensaje escrito, una letra por cuadro.", "Ayudan a localizar la cuadrícula y reconocer su orientación.", "Conectan el teléfono a internet."], correct: 1, why: "Los patrones de posición permiten localizar y orientar la matriz QR." },
-    { prompt: "¿Qué debe rodear la cuadrícula para que el lector distinga sus límites?", options: ["Una zona de silencio despejada de al menos cuatro módulos.", "Una línea de texto con la dirección web.", "Un borde rojo de alto contraste."], correct: 0, why: "La zona de silencio separa el código de los elementos del fondo." },
-    { prompt: "¿Para qué sirven los patrones alternados de temporización?", options: ["Indican al lector el tamaño y la posición de los módulos.", "Cifran el enlace para que nadie lo copie.", "Aumentan la velocidad de internet del teléfono."], correct: 0, why: "Ayudan a calcular el espaciado de filas y columnas de la cuadrícula." },
-    { prompt: "¿Cómo se representa el texto dentro de la matriz QR?", options: ["Cada cuadrito equivale exactamente a una letra.", "El mensaje se codifica como datos distribuidos en módulos de la matriz.", "El teléfono descarga las letras desde el fabricante del teléfono."], correct: 1, why: "Los módulos representan datos codificados; no hay una letra por cuadrito." },
-    { prompt: "¿Hace falta internet para que la cámara lea la cuadrícula de un QR?", options: ["Sí, toda lectura ocurre en el servidor del sitio web.", "No. El teléfono puede decodificar primero la imagen; internet puede hacer falta después para abrir un destino en línea.", "Sí, excepto cuando el QR está impreso en papel."], correct: 1, why: "La lectura de la matriz ocurre en el teléfono; abrir un enlace requiere conexión." },
-    { prompt: "¿Qué aporta la corrección de errores?", options: ["Añade datos redundantes para recuperar parte de la información dañada.", "Garantiza que cualquier QR siga funcionando aunque se cubra una esquina.", "Comprueba que el destino web sea seguro."], correct: 0, why: "La redundancia ayuda a reconstruir datos, pero no garantiza que todo daño sea recuperable." },
-    { prompt: "Un QR de nivel Q tiene una mancha moderada en el centro y sus tres patrones de posición están intactos. ¿Qué es razonable concluir?", options: ["Puede ser legible si el daño queda dentro de la capacidad de corrección; conviene probarlo.", "El nivel Q convierte automáticamente el enlace en uno confiable.", "No se puede leer ningún QR que tenga una mancha."], correct: 0, why: "La recuperación depende del nivel y de dónde y cuánto daño haya; los porcentajes son aproximados." },
-    { prompt: "Al escanear un cartel, la vista previa muestra un dominio acortado que no coincide con la organización anunciada. ¿Qué haces?", options: ["Abres el enlace para averiguar si es legítimo.", "Ingresas datos para comprobar quién administra la página.", "No lo abres; buscas el sitio oficial por separado y reportas la calcomanía si corresponde."], correct: 2, why: "Verifica el dominio por una vía independiente y no ingreses datos en destinos dudosos." },
-    { prompt: "¿Cuál señal física amerita detenerse antes de usar un QR?", options: ["El código tiene contraste claro entre módulos y fondo.", "Una calcomanía parece cubrir o reemplazar el código impreso originalmente.", "La dirección del destino coincide con el sitio oficial esperado."], correct: 1, why: "Una calcomanía superpuesta puede sustituir el destino original por uno malicioso." },
-    { prompt: "Antes de abrir un QR que lleva a un formulario de pago, ¿cuál es la decisión más segura?", options: ["Revisar la vista previa del dominio y confirmar que corresponde al servicio esperado.", "Confiar en el código porque está dentro de un establecimiento conocido.", "Escanearlo varias veces hasta que desaparezca la advertencia del teléfono."], correct: 0, why: "La vista previa y la verificación del dominio ayudan a detectar destinos inesperados." }
+    { domain: "Anatomía", prompt: "En el comedor del recinto, un aviso ofrece un descuento por QR. Antes de revisar el enlace, ¿qué patrón te ayuda a orientar la cuadrícula?", options: ["Los tres patrones grandes de las esquinas.", "La zona de silencio blanca.", "Los módulos de datos del centro."], correct: 0, why: "Los patrones de posición permiten localizar y orientar la matriz QR." },
+    { domain: "Anatomía", prompt: "El código está rodeado por texto y gráficos. ¿Qué evidencia indica que puede costar leer sus límites?", options: ["La zona de silencio de cuatro módulos está despejada.", "No queda una zona de silencio clara alrededor de la matriz.", "Los módulos oscuros y claros tienen buen contraste."], correct: 1, why: "La zona de silencio separa el código de los elementos del fondo." },
+    { domain: "Anatomía", prompt: "El lector calcula el tamaño de los módulos en la cuadrícula. ¿Qué patrón alternado le sirve de referencia?", options: ["Los patrones de temporización.", "El logotipo del comercio.", "El texto impreso junto al aviso."], correct: 0, why: "Los patrones de temporización ayudan a calcular el espaciado de filas y columnas." },
+    { domain: "Codificación", prompt: "Al explicar la matriz QR del aviso, ¿qué descripción representa mejor el mensaje?", options: ["Cada cuadrito equivale exactamente a una letra.", "El mensaje se codifica como datos distribuidos en módulos.", "El teléfono descarga las letras desde el fabricante."], correct: 1, why: "Los módulos representan datos codificados; no hay una letra por cuadrito." },
+    { domain: "Codificación", prompt: "¿Hace falta internet para que la cámara lea la cuadrícula?", options: ["Sí, toda lectura ocurre en el servidor del sitio web.", "No. El teléfono puede decodificar la imagen; internet puede hacer falta después para abrir el destino.", "Sí, excepto cuando el QR está impreso en papel."], correct: 1, why: "La lectura ocurre en el teléfono; abrir un enlace requiere conexión." },
+    { domain: "Codificación", prompt: "¿Qué aporta la corrección de errores a la matriz del QR?", options: ["Añade datos redundantes para recuperar parte de la información dañada.", "Garantiza que cualquier QR funcione aunque se cubra una esquina.", "Comprueba que el destino web sea seguro."], correct: 0, why: "La redundancia ayuda a reconstruir datos, pero no garantiza que todo daño sea recuperable." },
+    { domain: "Codificación", prompt: "El QR del aviso tiene una mancha moderada en el centro y sus patrones de posición están intactos. ¿Qué concluyes?", options: ["Puede leerse si el daño queda dentro de la capacidad de corrección; conviene probarlo.", "El nivel de corrección convierte el enlace en uno confiable.", "Ningún QR con una mancha puede leerse."], correct: 0, why: "La recuperación depende del nivel y de dónde y cuánto daño haya; los porcentajes son aproximados." },
+    { domain: "Seguridad", prompt: "La vista previa del aviso muestra un dominio acortado que no coincide con el comercio anunciado. ¿Qué haces?", options: ["Abres el enlace para averiguar si es legítimo.", "Ingresas datos para comprobar quién administra la página.", "No lo abres; buscas el sitio oficial por separado."], correct: 2, why: "Verifica el dominio por una vía independiente y no ingreses datos en destinos dudosos." },
+    { domain: "Seguridad", prompt: "¿Cuál señal física amerita detenerse antes de usar el QR del comedor?", options: ["Hay buen contraste entre módulos y fondo.", "Una calcomanía parece cubrir el código impreso originalmente.", "La dirección coincide con el sitio oficial esperado."], correct: 1, why: "Una calcomanía superpuesta puede sustituir el destino original por uno malicioso." },
+    { domain: "Seguridad", prompt: "La vista previa lleva a un formulario de pago. ¿Qué haces antes de continuar?", options: ["Revisas el dominio y confirmas por una vía oficial que corresponde al servicio esperado.", "Confías en el QR porque está en un establecimiento conocido.", "Lo escaneas varias veces hasta que desaparezca la advertencia."], correct: 0, why: "La vista previa y la verificación del dominio ayudan a detectar destinos inesperados." }
   ];
   const quizContainer = document.getElementById("finalQuizContainer");
   const finishQuizBtn = document.getElementById("finishQuizBtn");
   const quizResult = document.getElementById("quizResult");
   const studentName = document.getElementById("studentName");
   const certificatePanel = document.getElementById("certificatePanel");
-  const quizState = finalQuestions.map(() => ({ attempts: 0, done: false, points: 0 }));
+  const quizState = finalQuestions.map(() => ({ attempts: 0, done: false, points: 0, answer: "", history: [] }));
 
   function updateFinishQuizButton() {
     if (finishQuizBtn) finishQuizBtn.disabled = !studentName.value.trim() || quizState.some((item) => !item.done);
@@ -373,11 +373,16 @@
           const item = quizState[index];
           if (item.done) return;
           item.attempts += 1;
+          item.answer = option;
+          const attemptRecord = { attempt: item.attempts, answer: option, outcome: "incorrecta", points: 0 };
+          item.history.push(attemptRecord);
           group.querySelectorAll(".opt-btn").forEach((node) => node.setAttribute("aria-pressed", "false"));
           button.setAttribute("aria-pressed", "true");
           if (optionIndex === question.correct) {
             item.done = true;
             item.points = item.attempts === 1 ? 10 : 5;
+            attemptRecord.outcome = "correcta";
+            attemptRecord.points = item.points;
             feedback.className = "feedback ok";
             feedback.textContent = "Correcto. " + question.why + " Puntaje: " + item.points + "/10.";
             group.querySelectorAll(".opt-btn").forEach((node) => node.disabled = true);
@@ -437,10 +442,48 @@
   if (finishQuizBtn) {
     finishQuizBtn.addEventListener("click", () => {
       const score = quizState.reduce((sum, item) => sum + item.points, 0);
+      const domainScores = { Anatomía: 0, Codificación: 0, Seguridad: 0 };
+      finalQuestions.forEach((question, index) => { domainScores[question.domain] += quizState[index].points; });
+      const criterionMinimums = { Anatomía: 18, Codificación: 24, Seguridad: 18 };
+      const criterionExcellent = { Anatomía: 27, Codificación: 36, Seguridad: 27 };
+      const criterionCompetent = { Anatomía: 24, Codificación: 32, Seguridad: 24 };
+      const certificateUnlocked = score >= 80 && Object.entries(domainScores).every(([domain, points]) => points >= criterionMinimums[domain]);
       const name = studentName.value.trim().replace(/\s+/g, " ");
-      quizResult.className = "feedback " + (score >= 80 ? "ok" : "bad");
-      quizResult.textContent = "Puntuación: " + score + "/100. " + (score >= 80 ? "Alcanzaste el 80 % requerido; ya puedes guardar tu certificado." : "Necesitas 80 puntos para obtener el certificado. Repasa el contenido y reinicia el quiz.");
-      if (score >= 80) {
+      quizResult.className = "feedback " + (certificateUnlocked ? "ok" : "bad");
+      if (certificateUnlocked) {
+        quizResult.textContent = "Puntuación: " + score + "/100. Alcanzaste el mínimo En desarrollo en cada criterio; ya puedes guardar tu certificado.";
+      } else if (score < 80) {
+        quizResult.textContent = "Puntuación: " + score + "/100. Necesitas 80 puntos y al menos nivel En desarrollo en cada criterio. Repasa el contenido y reinicia el quiz.";
+      } else {
+        quizResult.textContent = "Puntuación: " + score + "/100. El total alcanza 80, pero necesitas al menos 18/30 en Anatomía, 24/40 en Codificación y 18/30 en Seguridad. Repasa y reinicia el quiz.";
+      }
+      const decisionRecord = document.getElementById("decisionRecord");
+      document.getElementById("decisionRecordSummary").textContent = `Escenario del comedor · Estudiante: ${name} · Resultado: ${score}/100 · ${new Intl.DateTimeFormat("es-PR", { day: "numeric", month: "long", year: "numeric" }).format(new Date())}`;
+      const criteria = document.getElementById("decisionRecordCriteria");
+      criteria.replaceChildren();
+      Object.entries(domainScores).forEach(([domain, points]) => {
+        const p = document.createElement("p");
+        const maximum = domain === "Codificación" ? 40 : 30;
+        const level = points >= criterionExcellent[domain] ? "Excelente" : points >= criterionCompetent[domain] ? "Competente" : points >= criterionMinimums[domain] ? "En desarrollo" : "Inicial";
+        p.textContent = `${domain}: ${points}/${maximum} · nivel ${level} · mínimo para certificado: ${criterionMinimums[domain]}.`;
+        criteria.appendChild(p);
+      });
+      const answersList = document.getElementById("decisionRecordAnswers");
+      answersList.replaceChildren();
+      finalQuestions.forEach((question, index) => {
+        const li = document.createElement("li");
+        li.textContent = `${question.domain} — resultado de la pregunta: ${quizState[index].points}/10. ${question.why}`;
+        const attemptList = document.createElement("ul");
+        quizState[index].history.forEach((entry) => {
+          const attemptItem = document.createElement("li");
+          attemptItem.textContent = `Intento ${entry.attempt}: ${entry.answer} — ${entry.outcome} · ${entry.points} puntos.`;
+          attemptList.appendChild(attemptItem);
+        });
+        li.appendChild(attemptList);
+        answersList.appendChild(li);
+      });
+      decisionRecord.hidden = false;
+      if (certificateUnlocked) {
         const now = new Date();
         const date = new Intl.DateTimeFormat("es-PR", { day: "numeric", month: "long", year: "numeric" }).format(now);
         const dateCode = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
@@ -463,7 +506,16 @@
     });
   }
   const printCertificateBtn = document.getElementById("printCertificateBtn");
-  if (printCertificateBtn) printCertificateBtn.addEventListener("click", () => window.print());
+  if (printCertificateBtn) printCertificateBtn.addEventListener("click", () => {
+    document.body.classList.add("print-certificate");
+    window.print();
+  });
+  const printDecisionRecordBtn = document.getElementById("printDecisionRecordBtn");
+  if (printDecisionRecordBtn) printDecisionRecordBtn.addEventListener("click", () => {
+    document.body.classList.add("print-decision-record");
+    window.print();
+  });
+  window.addEventListener("afterprint", () => document.body.classList.remove("print-certificate", "print-decision-record"));
 
   // ==================== 5. NAVEGACIÓN Y PROGRESO ====================
   const visitedSections = new Set(["introduccion"]);
