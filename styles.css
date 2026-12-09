@@ -726,13 +726,22 @@ details.transcript summary {
 }
 @media print {
   @page { size: landscape; margin: 12mm; }
+  body.print-certificate > header,
+  body.print-certificate > footer,
+  body.print-certificate > main > :not(#evaluacion),
+  body.print-certificate #evaluacion > :not(.quiz-panel),
+  body.print-certificate .quiz-panel > :not(#certificatePanel),
+  body.print-certificate #certificatePanel > :not(#certificate) { display: none !important; }
+  body.print-certificate #certificatePanel { display: block !important; margin: 0; padding: 0; }
   body.print-certificate * { visibility: hidden !important; }
   body.print-certificate #certificate, body.print-certificate #certificate * { visibility: visible !important; }
   body.print-certificate #certificate {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
     max-width: none;
     width: 100%;
+    height: auto;
     margin: 0;
     padding: 36mm 24mm;
     border: 8px double #162B4D;
@@ -742,6 +751,8 @@ details.transcript summary {
     background: #FFFFFF !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   body.print-decision-record * { visibility: hidden !important; }
   body.print-decision-record #decisionRecord,
